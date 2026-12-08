@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6E5CD8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Puffit</title>
+<style>
+:root{--p1:#6E5CD8;--p2:#9B8CF4;--or:#FF9A3D;--pk:#FF7FA8;--bg:#F5F4FB;--ink:#1E1B3A;--mu:#8B88A6;--gn:#2ED47A;--cr:#F26B6B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(160deg,#B9B0F7,#FFD3C2);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;overflow:hidden;padding-bottom:110px}
+@media(min-width:460px){#app{margin:18px 0;min-height:calc(100vh - 36px);border-radius:38px;box-shadow:0 24px 70px #4a3fa355}}
+.hero{background:linear-gradient(170deg,var(--p1),var(--p2));color:#fff;padding:30px 20px 74px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero.s{padding-bottom:40px}.hero h1{margin:0;font-size:28px}.hero p{margin:4px 0 10px;opacity:.9}
+.cloud{position:absolute;background:#fff3;border-radius:40px;animation:drift 14s ease-in-out infinite}
+@keyframes drift{50%{transform:translateX(34px)}}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.chip{display:inline-block;background:#fff3;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700}
+.mas{width:128px;position:relative;cursor:pointer}.bub{position:absolute;top:-16px;right:100%;width:112px;margin-right:-30px;background:#ffffffcc;color:var(--p1);font-size:12px;font-weight:800;padding:6px 10px;border-radius:14px}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.shake{animation:shk .16s linear infinite}@keyframes shk{0%,100%{transform:rotate(-9deg) translateX(-5px)}50%{transform:rotate(9deg) translateX(5px)}}
+.body{padding:0 16px;margin-top:-46px;position:relative}
+h2{font-size:18px;margin:22px 4px 10px}
+.sc3{display:flex;gap:10px}.sc{flex:1;background:#fff;border-radius:22px;padding:14px 8px;text-align:center;box-shadow:0 6px 18px #6e5cd822}
+.sc .ic{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;color:#fff}.sc small{display:block;color:var(--mu);font-weight:700;font-size:12px}.sc b{font-size:24px}
+.prog{background:linear-gradient(135deg,#5B49C9,#7F6EE8);color:#fff;border-radius:24px;padding:16px;margin-top:14px}
+.segs{display:flex;gap:6px;margin:12px 0}.seg{flex:1;height:12px;border-radius:8px;background:#ffffff44;transition:.4s}.seg.f{background:var(--or)}
+.pr2{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.btn,.btn2{border:0;border-radius:30px;padding:12px 22px;font-weight:800;font-size:15px;cursor:pointer}.btn{background:var(--ink);color:#fff}.btn2{background:#fff;color:var(--p1)}
+.it{background:#fff;border-radius:20px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px}.it .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-weight:800}.it div b{display:block}.it small{color:var(--mu)}
+.ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid #ddd}.ck.on{background:var(--gn);border-color:var(--gn)}
+.chips{display:flex;gap:10px}.chips button{flex:1;border:0;border-radius:18px;padding:14px;font-weight:800;color:#fff;font-size:15px}
+.card{background:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px #6e5cd822}.card h3{margin:0 0 4px}
+.week{display:flex;justify-content:space-between;margin-top:12px}.week div{text-align:center;font-size:12px;color:var(--mu);font-weight:700}
+.week i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-top:6px;background:#EEEDF6;font-style:normal;color:var(--mu)}.week i.f{background:var(--gn);color:#fff}.week i.t{outline:3px solid var(--p2)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:10px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.bars span{display:block;background:linear-gradient(var(--or),#FFC27A);border-radius:6px 6px 3px 3px;min-height:4px;margin-bottom:4px}
+.step{display:flex;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px}.step i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--p2);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
+input{padding:10px;border-radius:12px;border:1px solid #ccd;width:90px;font-size:16px}
+.mu{color:var(--mu);font-size:13px}
+nav{position:absolute;bottom:0;left:0;right:0;height:84px;background:#fff;box-shadow:0 -6px 24px #6e5cd822;display:flex;justify-content:space-around;align-items:center;padding:0 10px;z-index:3;border-radius:28px 28px 0 0}
+nav button{border:0;background:none;color:var(--mu);font-weight:800;font-size:12px;padding:10px 14px;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button span{font-size:22px}nav button.on{background:#fff;color:var(--p1);box-shadow:0 6px 18px #6e5cd844}
+#coach{position:absolute;inset:0;background:linear-gradient(170deg,var(--p1),var(--p2));color:#fff;z-index:6;display:none;flex-direction:column;align-items:center;padding:22px;text-align:center}
+#coach.on{display:flex}#x{align-self:flex-start;background:#fff3;color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px}
+#ct{font-size:28px;font-weight:800}#cs{opacity:.9;min-height:40px;margin-top:4px}#cb{width:170px;margin:6px 0}
+.ring{position:relative;width:190px;height:190px;background:#fff;color:var(--ink);border-radius:50%;box-shadow:0 12px 34px #0003}.ring svg{position:absolute;inset:0}.ring .t{position:absolute;inset:0;display:grid;place-content:center}
+#lab{font-size:38px;font-weight:800}#sub{font-size:12px;color:var(--mu)}
+.dots{display:flex;gap:8px;justify-content:center;margin:12px 0;min-height:14px}.dots i{width:14px;height:14px;border-radius:50%;background:#ffffff55;transition:.2s}.dots i.f{background:var(--or);transform:scale(1.25)}
+#fx{position:fixed;inset:0;background:#1e1b3a66;display:none;place-items:center;z-index:8;pointer-events:none}#fx.on{display:grid}
+.fxc{background:#fff;border-radius:30px;padding:22px 30px;width:250px;text-align:center;box-shadow:0 20px 50px #0004;animation:in .25s ease-out}@keyframes in{from{transform:scale(.8);opacity:0}}
+.sw{position:relative;width:110px;margin:0 auto}#fxt{font-size:20px;font-weight:800;color:var(--p1);margin-top:6px}#fxs{color:var(--mu);font-size:13px}.fxc .dots i{background:#E4E1F7}.fxc .dots i.f{background:var(--or)}
+.sw.sh #fxi{animation:shk .16s linear infinite}.ml{position:absolute;top:26%;width:16px;height:48px;border:4px solid var(--p2);border-radius:50%;opacity:0}.ml.l{left:-18px;border-color:transparent var(--p2) transparent transparent;transform:rotate(180deg)}.ml.r{right:-18px;border-color:transparent var(--p2) transparent transparent}
+.sw.sh .ml{animation:fl .3s infinite}@keyframes fl{50%{opacity:1}}
+.burst i{position:absolute;right:-30px;bottom:6px;width:40px;height:40px;border-radius:50%;background:#9B8CF488}.pop{animation:pop 1s ease-out forwards}@keyframes pop{0%{transform:scale(.3);opacity:1}100%{transform:translate(26px,-10px) scale(2.4);opacity:0}}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;z-index:9;pointer-events:none;max-width:340px;text-align:center}#toast.on{opacity:1}
+</style></head><body>
+<div id="app"><div id="view"></div>
+<nav><button data-v="home"><span>🏠</span>Home</button><button data-v="track"><span>📊</span>Tracker</button><button data-v="guide"><span>📖</span>Guide</button><button data-v="set"><span>⚙️</span>Settings</button></nav>
+<div id="coach"><button id="x">✕</button><div id="ct"></div><div id="cs"></div><div id="cb"></div>
+<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="none" stroke="#E4E1F7" stroke-width="8" stroke-dasharray="6 8"/><circle id="pr" cx="100" cy="100" r="82" fill="none" stroke="#2ED47A" stroke-width="8" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1s linear"/></svg><div class="t"><div id="lab"></div><div id="sub"></div></div></div>
+<div class="dots" id="cd"></div><p id="hint" style="font-size:13px;opacity:.85;margin:0 0 10px"></p><button class="btn2" id="nx">Next</button></div></div>
+<div id="fx"><div class="fxc"><div class="sw" id="fxw"><div id="fxi"></div><i class="ml l"></i><i class="ml r"></i><div class="burst" id="fxb"></div></div><div id="fxt"></div><div id="fxs"></div><div class="dots" id="fxd"></div></div></div>
+<div id="toast"></div>
+<script>
+const SVC="12345678-1234-5678-1234-56789abcdef0",CHR="12345678-1234-5678-1234-56789abcdef1";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let st={log:[],total:200,goal:2,mood:{},last:0},ch=null,tab="home",cs=-1,tm=null,jolts=0,jt=0,fxTm,shT;
+try{Object.assign(st,JSON.parse(localStorage.getItem("puffit2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("puffit2",JSON.stringify(st))}catch(e){}};
+const D=t=>new Date(t).toDateString(),left=()=>Math.max(0,st.total-st.log.length),today=()=>st.log.filter(d=>D(d.t)===D(Date.now()));
+const hm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2800)}
+const mouths={smile:'<path d="M88 134q12 10 24 0" stroke="#2B2145" stroke-width="4" fill="none" stroke-linecap="round"/>',o:'<ellipse cx="100" cy="138" rx="8" ry="10" fill="#7A2E3A"/>',puff:'<path d="M92 138h16" stroke="#2B2145" stroke-width="4" stroke-linecap="round"/>'};
+const bear=(m="smile",c="bob")=>`<svg class="${c}" viewBox="0 0 200 200" width="100%"><circle cx="48" cy="52" r="26" fill="#FF9A3D"/><circle cx="152" cy="52" r="26" fill="#FF9A3D"/><circle cx="48" cy="52" r="14" fill="#FFC48A"/><circle cx="152" cy="52" r="14" fill="#FFC48A"/><circle cx="100" cy="106" r="70" fill="#FF9A3D"/><ellipse cx="100" cy="130" rx="34" ry="26" fill="#FFD6A5"/><circle cx="76" cy="96" r="7" fill="#2B2145"/><circle cx="124" cy="96" r="7" fill="#2B2145"/><circle cx="78" cy="93" r="2.5" fill="#fff"/><circle cx="126" cy="93" r="2.5" fill="#fff"/><ellipse cx="100" cy="118" rx="9" ry="6" fill="#2B2145"/>${mouths[m]}<circle cx="56" cy="122" r="${m==="puff"?16:10}" fill="#FF7FA8" opacity=".7"/><circle cx="144" cy="122" r="${m==="puff"?16:10}" fill="#FF7FA8" opacity=".7"/></svg>`;
+const inh=`<svg viewBox="0 0 120 140" width="110"><rect x="38" y="6" width="34" height="76" rx="8" fill="#fff" stroke="#6E5CD8" stroke-width="4"/><rect x="44" y="20" width="22" height="26" rx="5" fill="#FF9A3D"/><path d="M30 78h50a8 8 0 0 1 8 8v30h26a6 6 0 0 1 6 6v6H40a10 10 0 0 1-10-10z" fill="#6E5CD8"/><rect x="38" y="82" width="34" height="8" fill="#4B3CB8"/></svg>`;
+const dh=n=>[0,1,2,3].map(i=>`<i class="${i<n?"f":""}"></i>`).join("");
+function streak(){let n=0,d=new Date();const g=x=>st.log.some(l=>l.ok&&D(l.t)===x.toDateString());if(!g(d))d.setDate(d.getDate()-1);while(g(d)){n++;d.setDate(d.getDate()-1)}return n}
+const hero=(t,p,s)=>`<div class="hero ${s?"s":""}"><i class="cloud" style="width:90px;height:34px;top:28px;right:60px"></i><i class="cloud" style="width:60px;height:26px;top:120px;left:-10px;animation-delay:-6s"></i><h1>${t}</h1><p>${p}</p></div>`;
+const puffItem=(d,i)=>`<div class="it"><div class="ic" style="background:${d.ok?"#E3F8EC":"#FDE8E8"};color:${d.ok?"#1a9e5a":"#d14b4b"}">${d.ok?"✓":"!"}</div><div><b>Puff ${i}</b><small>${hm(d.t)} · ${d.ok?"Good technique":"Not shaken"}</small></div><span class="ck ${d.ok?"on":""}"></span></div>`;
+
+const V={
+home(){
+ const t=today(),g=Math.max(1,st.goal),done=Math.min(t.length,g),rec=st.log.slice(-10),sc=rec.length?Math.round(rec.filter(d=>d.ok).length/rec.length*100)+"%":"–",m=st.mood[D(Date.now())];
+ return `<div class="hero"><i class="cloud" style="width:90px;height:34px;top:28px;right:70px"></i><i class="cloud" style="width:60px;height:26px;top:130px;left:-10px;animation-delay:-6s"></i>
+ <div class="hrow"><div><h1>Hey there!</h1><p>Ready for your puff?</p><span class="chip">${ch?"● Inhaler connected":"○ Tap the bear to connect"}</span></div>
+ <div class="mas" id="mas"><div class="bub">${ch?"Let's start small!":"Connect me!"}</div>${bear("smile")}</div></div></div>
+ <div class="body"><div class="sc3">
+ <div class="sc"><div class="ic" style="background:#4AB8F0">#</div><small>Doses left</small><b>${left()}</b></div>
+ <div class="sc"><div class="ic" style="background:#2ED47A">✓</div><small>Technique</small><b>${sc}</b></div>
+ <div class="sc"><div class="ic" style="background:#FF9A3D">💨</div><small>Puffs today</small><b>${t.length}</b></div></div>
+ <div class="prog"><b>Today's progress</b><div class="segs">${Array.from({length:g},(_,i)=>`<i class="seg ${i<done?"f":""}"></i>`).join("")}</div>
+ <div class="pr2"><span>${done}/${g} puffs</span><button class="btn2" id="start">Take a puff</button></div></div>
+ <h2>Today's puffs</h2>${t.length?t.map((d,i)=>puffItem(d,i+1)).join(""):`<div class="it"><small>No puffs yet today. Tap Take a puff.</small></div>`}
+ ${left()<20?`<p style="color:var(--cr);font-weight:800">Only ${left()} doses left. Time for a refill.</p>`:""}
+ <h2>How is your asthma today?</h2><div class="chips"><button data-m="good" style="background:var(--gn)">It's Good!</button><button data-m="bad" style="background:var(--cr)">Not Great :(</button></div>
+ ${m?`<p class="mu">Today you felt ${m==="good"?"good":"not great"}.</p>`:""}</div>`},
+track(){
+ const s=streak(),w=new Date();w.setDate(w.getDate()-w.getDay());
+ const wk=["S","M","T","W","T","F","S"].map((l,i)=>{const d=new Date(w);d.setDate(w.getDate()+i);const f=st.log.some(x=>x.ok&&D(x.t)===d.toDateString()),n=D(d)===D(Date.now());return `<div>${l}<i class="${f?"f":""} ${n?"t":""}">${f?"✓":d.getDate()}</i></div>`}).join("");
+ const bars=[6,5,4,3,2,1,0].map(k=>{const d=new Date();d.setDate(d.getDate()-k);const a=st.log.filter(x=>D(x.t)===d.toDateString()),p=a.length?a.filter(x=>x.ok).length/a.length:0;return `<div><span style="height:${Math.max(4,p*70)}px"></span>${"SMTWTFS"[d.getDay()]}</div>`}).join("");
+ const n=st.log.length,rec=st.log.slice(-8).reverse().map((d,i)=>puffItem(d,n-i)).join("");
+ return hero("My Puffs Tracker","Your progress at a glance",1)+`<div class="body" style="margin-top:-30px">
+ <div class="card" style="text-align:center"><div style="width:110px;margin:0 auto">${bear(s?"smile":"puff")}</div><h3>${s} Day${s===1?"":"s"} Streak</h3><div class="mu">${s?"Keep going. Shake, press, breathe.":"Take a well-shaken puff to start a streak."}</div><div class="week">${wk}</div></div>
+ <div class="card"><h3>Technique, last 7 days</h3><div class="mu">Share of puffs that were shaken first</div><div class="bars">${bars}</div></div>
+ <h2>Recent puffs</h2>${rec||`<div class="it"><small>No puffs yet.</small></div>`}${n?`<button class="btn" id="undo">Remove latest</button> <span class="mu">for priming or accidents</span>`:""}</div>`},
+guide(){
+ const s=["Remove the cap and check the mouthpiece.","Shake well for about 5 seconds. The device beeps and glows amber.","Breathe out gently, away from the inhaler.","Close your lips around the mouthpiece.","Breathe in slowly and deeply, and press the canister once at the start.","Keep breathing in for 3 to 5 seconds.","Hold your breath up to 10 seconds.","Breathe out slowly.","For a second puff, wait 30 to 60 seconds and shake again.","Replace the cap. Rinse your mouth if it is a steroid inhaler."];
+ return hero("How to puff","Ten easy steps",1)+`<div class="body" style="margin-top:-30px">${s.map((x,i)=>`<div class="step"><i>${i+1}</i><div>${x}</div></div>`).join("")}<p class="mu">Press within 20 seconds of shaking. Follow your doctor's or pharmacist's instructions. This is a prototype, not a medical device, and it cannot tell if medicine was inhaled.</p></div>`},
+set(){
+ return hero("Settings","Make Puffit yours",1)+`<div class="body" style="margin-top:-30px"><div class="card"><p>Doses in a full inhaler<br><input id="tot" type="number" min="1" value="${st.total}"></p><p>Puffs per day (goal)<br><input id="goal" type="number" min="1" max="12" value="${st.goal}"></p><button class="btn" id="reset">Reset device and history</button></div>
+ <div class="card"><h3>Lights and beeps</h3><table>
+ <tr><td>All blue, one beep</td><td>Starting up, then ready</td></tr><tr><td>One dim green LED</td><td>Ready, waiting for a shake</td></tr>
+ <tr><td>All amber, short beep</td><td>Shake accepted. Press within 20 s</td></tr><tr><td>All blue while pressing</td><td>Press detected</td></tr>
+ <tr><td>All green, two rising beeps</td><td>Good dose, shaken first</td></tr><tr><td>All red, long low beep</td><td>Dose counted but not shaken</td></tr>
+ <tr><td>Some LEDs after a dose</td><td>Doses left: green 50+, orange under 50, red under 20</td></tr></table></div></div>`}};
+function render(){$("#view").innerHTML=V[tab]();$$("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===tab))}
+$("#app").onclick=async e=>{const t=e.target;
+ if(t.dataset.m){st.mood[D(Date.now())]=t.dataset.m;save();render()}
+ if(t.closest("#mas"))connect();
+ if(t.id==="start"){$("#coach").classList.add("on");jolts=0;go(0)}
+ if(t.id==="undo"){st.log.pop();save();render()}
+ if(t.id==="reset"){if(!confirm("Reset the device counter and clear all history?"))return;st.log=[];st.last=0;save();render();if(ch)try{await ch.writeValue(new TextEncoder().encode("R"))}catch(x){}}
+ const b=t.closest("nav [data-v]");if(b){tab=b.dataset.v;render()}};
+$("#app").onchange=e=>{if(e.target.id==="tot")st.total=Math.max(1,+e.target.value||200);if(e.target.id==="goal")st.goal=Math.min(12,Math.max(1,+e.target.value||2));save();toast("Saved")};
+
+const S=[{t:"Shake it!",s:"Shake the inhaler hard, about 4 times.",lab:"SHAKE",m:"smile"},{t:"Press and breathe in",s:"Press the canister once as you start a slow breath.",lab:"PRESS",m:"o"},{t:"Keep breathing in",s:"Slow and deep.",d:4,m:"o"},{t:"Hold your breath",s:"Count to 10.",d:10,m:"puff"},{t:"Breathe out slowly",s:"Nice and easy.",d:3,m:"smile"},{t:"done"}];
+const prog=p=>$("#pr").style.strokeDashoffset=515*(1-p);
+function go(i){clearInterval(tm);cs=i;const s=S[i];$("#nx").style.display=i>=5?"none":"";$("#cd").innerHTML=i===0?dh(jolts):"";
+ if(s.t==="done"){const l=st.log[st.log.length-1],r=l&&Date.now()-l.t<120000?l:null;
+  $("#ct").textContent=r&&!r.ok?"Not shaken this time":"Well done!";$("#cs").textContent=r&&!r.ok?"Shake first next time so the medicine mixes properly.":"Dose logged. Keep it up!";
+  $("#cb").innerHTML=bear("smile");$("#lab").textContent=left();$("#sub").textContent="doses left";prog(1);return}
+ $("#ct").textContent=s.t;$("#cs").textContent=s.s;$("#cb").innerHTML=bear(s.m,"bob");prog(0);
+ $("#hint").textContent=ch?"Waiting for your inhaler…":"Not connected. Tap Next to practise.";
+ if(s.d){let n=s.d;$("#lab").textContent=n;$("#sub").textContent="seconds";tm=setInterval(()=>{n--;$("#lab").textContent=n;prog(1-n/s.d);if(n<=0)go(i+1)},1000)}else{$("#lab").textContent=s.lab;$("#sub").textContent=""}}
+$("#x").onclick=()=>{clearInterval(tm);cs=-1;$("#coach").classList.remove("on");render()};
+$("#nx").onclick=()=>{if(cs===0&&!ch){let i=0;const f=setInterval(()=>{onMsg("J");if(++i===4){clearInterval(f);onMsg("S")}},350)}else go(Math.min(cs+1,5))};
+
+function fx(kind,t,s){const e=$("#fx");$("#fxi").innerHTML=inh;$("#fxt").textContent=t;$("#fxs").textContent=s||"";$("#fxd").innerHTML=kind==="dose"?"":dh(jolts);
+ $("#fxw").className="sw"+(kind==="shake"?" sh":"");$("#fxb").innerHTML=kind==="dose"?'<i class="pop"></i><i class="pop" style="animation-delay:.2s"></i><i class="pop" style="animation-delay:.4s"></i>':"";
+ e.classList.add("on");clearTimeout(fxTm);fxTm=setTimeout(()=>e.classList.remove("on"),kind==="shake"?1300:2400)}
+function shk(){const s=$("#cb svg");if(s){s.classList.remove("bob");s.classList.add("shake");clearTimeout(shT);shT=setTimeout(()=>{s.classList.remove("shake");s.classList.add("bob")},700)}}
+function onMsg(x){const p=x.split(","),n=Date.now();
+ if(p[0]==="J"){jolts=n-jt>2000?1:Math.min(4,jolts+1);jt=n;if(cs===0){shk();$("#cd").innerHTML=dh(jolts)}else if(cs<0)fx("shake","Shaking…","Keep going")}
+ else if(p[0]==="S"){jolts=4;if(cs===0){$("#cd").innerHTML=dh(4);go(1)}else if(cs<0)fx("ready","Shake detected!","Ready. Press within 20 s")}
+ else if(p[0]==="P"){if(cs>=0&&cs<=1)go(2);else if(cs<0)fx("dose","Dose released!","Breathe in slowly")}
+ else if(p[0]==="D"){const c=+p[1];if(st.last>0&&c>st.last+1)toast((c-st.last-1)+" dose(s) were not logged");
+  st.last=c;st.log.push({t:Date.now(),ok:p[2]==="1",ms:+p[3]});save();jolts=0;
+  if(cs===-1){toast(p[2]==="1"?"Dose logged. Good technique":"Dose logged. Not shaken");render()}else if(cs===5)go(5)}}
+async function connect(){
+ try{const dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]});
+  dev.addEventListener("gattserverdisconnected",()=>{ch=null;toast("Inhaler disconnected");render()});
+  const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService(SVC);
+  ch=await svc.getCharacteristic(CHR);await ch.startNotifications();
+  ch.addEventListener("characteristicvaluechanged",e=>onMsg(new TextDecoder().decode(e.target.value)));
+  toast("Connected to "+dev.name);render()}
+ catch(err){toast(navigator.bluetooth?err.message:"Web Bluetooth not supported. Use Chrome on Android, or Bluefy on iPhone.")}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script></body></html>
